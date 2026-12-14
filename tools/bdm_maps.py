@@ -16,7 +16,9 @@ TILES = json.load(open(os.path.join(HERE, "tiles.json")))
 COLS = TILES["cols"]
 AS = TILES["assets"]
 LOC = "Benidorm.Isla_"
-LAYERS = ["Back", "Buildings", "Front", "AlwaysFront"]
+LAYERS = ["Back", "Back1", "Buildings", "Front", "AlwaysFront"]
+WATER_NAMES = ("water0", "water1", "water_deep", "water_port")
+ANIM = {"water0": "water1", "water1": "water0", "water_deep": "water_deep_b", "water_port": "water_port_b"}
 SHEET = Image.open(os.path.join(OUTDIR, "z_Benidorm_tiles.png")).convert("RGBA")
 
 
@@ -417,9 +419,14 @@ def make_puerto():
     for y in range(22, 33):
         for x in (21, 26):
             pass
-    for y in (22, 30):
-        m.put("Buildings", 21, y, "bollard")
-        m.put("Buildings", 26, y, "bollard")
+    for y in range(22, 33):
+        m.put("Buildings", 21, y, "pier_side_l")
+        m.put("Buildings", 26, y, "pier_side_r")
+    for x in range(22, 26):
+        m.put("Buildings", x, 33, "pier_face")
+    for x in range(1, 47):
+        if not 21 <= x <= 26:
+            m.put("Buildings", x, 22, "quay_face")
     # edificios
     house(m, 2, 12, 11, 3, "hA", door=7)
     m.stamp(5, 8, "lonja_sign")
@@ -430,8 +437,10 @@ def make_puerto():
     # barcos
     m.stamp(6, 24, "boat_blue")
     m.stamp(12, 28, "boat_red")
-    m.stamp(30, 25, "boat_red")
-    m.stamp(36, 29, "boat_blue")
+    m.stamp(41, 24, "boat_red")
+    # barco del Capitan G y el propio Capitan: clic para volver al Valle
+    m.stamp(26, 26, "ferry", front=2)
+    m.stamp(25, 28, "captain", front=1)
     # utileria del muelle
     for (x, y, n) in ((3, 16, "crates"), (4, 16, "crates"), (9, 17, "nets"), (17, 17, "crates"),
                       (30, 17, "nets"), (33, 17, "crates"), (41, 18, "anchor"), (42, 18, "crates")):
@@ -441,13 +450,105 @@ def make_puerto():
     lamp(m, 20, 18)
     lamp(m, 28, 18)
     m.put("Buildings", 24, 15, "signpost")
-    m.actions.append((24, 15, "Buildings", 'Message "Puerto de Benidorm. Salidas a la Isla cada día. Mira el tablón de la lonja."'))
+    m.actions.append((24, 15, "Buildings", 'Message "Puerto de Benidorm. Para volver al Valle, habla con el Capitán G en el muelle."'))
     for y in range(6, 22):
         m.put("Buildings", 0, y, "rock0" if y % 2 else "rock1")
         m.put("Buildings", W - 1, y, "rock0" if y % 2 else "rock1")
     m.warp_edge([(x, 0) for x in range(22, 26)], "Casco", 27, 44)
     m.backdrop(0)
-    return m, (23, 29)
+    return m, (23, 30)
+
+
+# ------------------------------------------------------------------
+# colisiones con el mar e infeccion verde
+# ------------------------------------------------------------------
+def is_water(m, x, y):
+    return m.L["Back"][y][x] in [gid(n) for n in WATER_NAMES]
+
+
+def add_walls(m):
+    """Pared invisible en el agua que toca suelo transitable."""
+    walls = []
+    for y in range(m.h):
+        for x in range(m.w):
+            if not is_water(m, x, y) or m.L["Buildings"][y][x]:
+                continue
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    nx, ny = x + dx, y + dy
+                    if (0 <= nx < m.w and 0 <= ny < m.h and not is_water(m, nx, ny)
+                            and not m.L["Buildings"][ny][nx] and (x, y) not in walls):
+                        walls.append((x, y))
+    for x, y in walls:
+        m.put("Buildings", x, y, "wall")
+
+
+def infect(m):
+    r = random.Random(sum(map(ord, m.name)))
+    wall_like = {gid(n) for n in ("far0", "far1", "rock0", "rock1", "rock_top")}
+
+    def ground_free(x, y):
+        return (0 <= x < m.w and 0 <= y < m.h and not is_water(m, x, y) and not m.L["Buildings"][y][x]
+                and not m.L["Front"][y][x] and not m.L["Back1"][y][x])
+
+    for y in range(m.h):
+        for x in range(m.w):
+            edge = x < 5 or x >= m.w - 5 or y < 3
+            b = m.L["Buildings"][y][x]
+            if ground_free(x, y):
+                near = any(0 <= x + i < m.w and 0 <= y + j < m.h and m.L["Buildings"][y + j][x + i] in wall_like
+                           for i in (-2, -1, 0, 1, 2) for j in (-2, -1, 0, 1, 2))
+                p = 0.14 if edge else 0.07 if near else 0.004
+                if r.random() < p:
+                    m.put("Back1", x, y, f"goo{r.randint(0, 3)}")
+                    nx, ny = x + r.choice((-1, 1)), y + r.choice((0, 1))
+                    if r.random() < .5 and ground_free(nx, ny):
+                        m.put("Back1", nx, ny, f"goo{r.randint(0, 3)}")
+            elif b and b != gid("wall") and not m.L["Front"][y][x]:
+                p = 0.16 if edge else 0.025 if b in wall_like else 0.0
+                if r.random() < p:
+                    m.put("Front", x, y, f"vine{r.randint(0, 2)}")
+
+
+# ------------------------------------------------------------------
+# travesia (escena de carga del viaje)
+# ------------------------------------------------------------------
+def make_travesia(name, to_benidorm):
+    W, H = 44, 28
+    m = M(name, W, H)
+    r = m.rng
+    for y in range(9):
+        for x in range(W):
+            m.put("Back", x, y, "sky_cloud" if y < 5 and r.random() < .06 else "sky")
+    for y in range(9, H):
+        for x in range(W):
+            m.put("Back", x, y, ("water0", "water1")[r.randint(0, 1)] if y < 12 else "water_deep")
+    if to_benidorm:
+        x = 24
+        while x < W - 2:
+            w, h = r.randint(2, 3), r.randint(2, 5)
+            st = r.choice(("tA", "tB", "tC", "tD"))
+            for i in range(w):
+                for j in range(h):
+                    part = "roofM" if j == 0 else "bodyM" if j % 2 else "bodyM2"
+                    m.put("Back1", x + i, 9 - h + j, f"{st}_{part}")
+            x += w + r.randint(0, 1)
+        m.stamp(5, 7, "island", layer="Back1")
+    else:
+        for x in range(W):
+            h = 2 + int(1.6 * (1 + __import__("math").sin(x / 4.0)))
+            for j in range(h):
+                m.put("Back1", x, 8 - j, "rock_top" if j == h - 1 else "grass")
+    m.stamp(13, 2, "banner_ida" if to_benidorm else "banner_vuelta", layer="Front")
+    # balsa de seguridad: solo se usa si la escena no llegara a reproducirse
+    m.fill("Back", 1, H - 4, 3, 3, "planks_h")
+    for y in range(H):
+        for x in range(W):
+            if not (1 <= x <= 3 and H - 4 <= y <= H - 2):
+                m.put("Buildings", x, y, "wall")
+    if to_benidorm:
+        m.warp_edge([(1, H - 3), (1, H - 2)], "Puerto", 23, 30)
+    return m, (2, H - 3)
 
 
 # ------------------------------------------------------------------
@@ -459,14 +560,20 @@ def tileset_xml():
          f'tilecount="{n_tiles}" columns="{COLS}"><image source="z_Benidorm_tiles.png" '
          f'width="{COLS * 16}" height="{TILES["rows"] * 16}"/>')
     for name, a in AS.items():
-        if a["props"]:
+        if a["props"] or name in ANIM:
             for j in range(a["h"]):
                 for i in range(a["w"]):
                     tid = (a["y"] + j) * COLS + a["x"] + i
-                    s += f'<tile id="{tid}"><properties>'
-                    for k, v in a["props"].items():
-                        s += f'<property name="{k}" value="{v}"/>'
-                    s += "</properties></tile>"
+                    s += f'<tile id="{tid}">'
+                    if a["props"]:
+                        s += "<properties>"
+                        for k, v in a["props"].items():
+                            s += f'<property name="{k}" value="{v}"/>'
+                        s += "</properties>"
+                    if name in ANIM:
+                        other = gid(ANIM[name]) - 1
+                        s += f'<animation><frame tileid="{tid}" duration="500"/><frame tileid="{other}" duration="500"/></animation>'
+                    s += "</tile>"
     return s + "</tileset>"
 
 
@@ -477,7 +584,7 @@ def write_tmx(m):
         props.append(("Warp", warps))
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            f'<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" '
-           f'width="{m.w}" height="{m.h}" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="1">',
+           f'width="{m.w}" height="{m.h}" tilewidth="16" tileheight="16" infinite="0" nextlayerid="6" nextobjectid="1">',
            "<properties>" + "".join(f'<property name="{k}" value="{v}"/>' for k, v in props) + "</properties>",
            tileset_xml()]
     for i, n in enumerate(LAYERS, 1):
@@ -505,8 +612,12 @@ def preview(m):
 def main():
     os.makedirs(OUTDIR, exist_ok=True)
     maps = {}
-    for fn in (make_levante, make_poniente, make_casco, make_puerto):
+    for fn in (make_levante, make_poniente, make_casco, make_puerto,
+               lambda: make_travesia("Travesia_Ida", True), lambda: make_travesia("Travesia_Vuelta", False)):
         m, arrive = fn()
+        if not m.name.startswith("Travesia"):
+            add_walls(m)
+            infect(m)
         maps[m.name] = (m, arrive)
         write_tmx(m)
         preview(m)

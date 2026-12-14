@@ -186,7 +186,7 @@
       "Update": "OnLocationChange"
     },
     {
-      "LogName": "Muelle ABIERTO en el Beach + barco a Benidorm",
+      "LogName": "Muelle ABIERTO en el Beach (clic para zarpar a Benidorm)",
       "Action": "EditMap",
       "Target": "Maps/Beach",
       "FromFile": "assets/Muelle_abierto.tmx",
@@ -200,10 +200,7 @@
       "When": {
         "CCDone": "true"
       },
-      "Update": "OnLocationChange",
-      "AddWarps": [
-        "{{Query: {{PierX}} + 5}} {{Query: {{PierY}} + 6}} {{ModId}}_Puerto 23 29"
-      ]
+      "Update": "OnLocationChange"
     },
     {
       "LogName": "Enviar carta",
@@ -269,7 +266,7 @@
       "Action": "EditData",
       "Target": "Data/Mail",
       "Entries": {
-        "{{ModId}}_Intro": "Hola, @:^Soy el Capitán G. Han arreglado el muelle de la playa y mi barco ya está atracado. Zarpamos rumbo a Benidorm cuando quieras: sol, rascacielos y paella.^Sube por la pasarela. Si no me ves en el puerto, estaré en casa de Willy o de paseo.^^   -Captain G[#]Un barco a Benidorm"
+        "{{ModId}}_Intro": "Hola, @:^Soy el Capitán G. Han arreglado el muelle de la playa y mi barco ya está atracado. Zarpamos rumbo a Benidorm cuando quieras: sol, rascacielos y paella.^Pásate por la playa; y cuando quieras zarpar, habla conmigo en el muelle o toca mi barco.^^   -Captain G[#]Un barco a Benidorm"
       }
     }
   ]

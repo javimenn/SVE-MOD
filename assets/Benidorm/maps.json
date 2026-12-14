@@ -172,7 +172,7 @@
           "DisplayName": "Puerto de Benidorm",
           "DefaultArrivalTile": {
             "X": 23,
-            "Y": 29
+            "Y": 30
           },
           "CreateOnLoad": {
             "MapPath": "Maps/{{ModId}}_Puerto",
@@ -210,21 +210,118 @@
           },
           "Layer": "Buildings",
           "SetProperties": {
-            "Action": "Message \"Puerto de Benidorm. Salidas a la Isla cada día. Mira el tablón de la lonja.\""
+            "Action": "Message \"Puerto de Benidorm. Para volver al Valle, habla con el Capitán G en el muelle.\""
           }
         }
       ]
     },
     {
-      "LogName": "Puerto - vuelta a la playa del Valle",
+      "LogName": "Mapa Travesia_Ida",
+      "Action": "Load",
+      "Target": "Maps/{{ModId}}_Travesia_Ida",
+      "FromFile": "assets/Benidorm/Travesia_Ida.tmx"
+    },
+    {
+      "LogName": "Localizacion Travesia_Ida",
+      "Action": "EditData",
+      "Target": "Data/Locations",
+      "Entries": {
+        "{{ModId}}_Travesia_Ida": {
+          "DisplayName": "Rumbo a Benidorm",
+          "DefaultArrivalTile": {
+            "X": 2,
+            "Y": 25
+          },
+          "CreateOnLoad": {
+            "MapPath": "Maps/{{ModId}}_Travesia_Ida",
+            "AlwaysActive": false
+          }
+        }
+      }
+    },
+    {
+      "LogName": "Mapa Travesia_Vuelta",
+      "Action": "Load",
+      "Target": "Maps/{{ModId}}_Travesia_Vuelta",
+      "FromFile": "assets/Benidorm/Travesia_Vuelta.tmx"
+    },
+    {
+      "LogName": "Localizacion Travesia_Vuelta",
+      "Action": "EditData",
+      "Target": "Data/Locations",
+      "Entries": {
+        "{{ModId}}_Travesia_Vuelta": {
+          "DisplayName": "Volviendo al Valle",
+          "DefaultArrivalTile": {
+            "X": 2,
+            "Y": 25
+          },
+          "CreateOnLoad": {
+            "MapPath": "Maps/{{ModId}}_Travesia_Vuelta",
+            "AlwaysActive": false
+          }
+        }
+      }
+    },
+    {
+      "LogName": "Barco en movimiento",
+      "Action": "Load",
+      "Target": "Characters/{{ModId}}_Barco",
+      "FromFile": "assets/Benidorm/barco.png"
+    },
+    {
+      "LogName": "Travesia de vuelta - destino en la playa del Valle",
       "Action": "EditMap",
-      "Target": "Maps/{{ModId}}_Puerto",
+      "Target": "Maps/{{ModId}}_Travesia_Vuelta",
       "AddWarps": [
-        "22 32 Beach {{Query: {{PierX}} + 4}} {{Query: {{PierY}} + 6}}",
-        "23 32 Beach {{Query: {{PierX}} + 4}} {{Query: {{PierY}} + 6}}",
-        "24 32 Beach {{Query: {{PierX}} + 4}} {{Query: {{PierY}} + 6}}",
-        "25 32 Beach {{Query: {{PierX}} + 4}} {{Query: {{PierY}} + 6}}"
+        "1 25 Beach {{Query: {{PierX}} + 5}} {{Query: {{PierY}} + 6}}",
+        "1 26 Beach {{Query: {{PierX}} + 5}} {{Query: {{PierY}} + 6}}"
       ]
+    },
+    {
+      "LogName": "Eventos vacios Ida",
+      "Action": "Load",
+      "Target": "Data/Events/{{ModId}}_Travesia_Ida",
+      "FromFile": "assets/CaptainG/data/blank.json"
+    },
+    {
+      "LogName": "Viaje Ida",
+      "Action": "EditData",
+      "Target": "Data/Events/{{ModId}}_Travesia_Ida",
+      "Entries": {
+        "{{ModId}}_Zarpar_Ida/": "continue/22 14/farmer -100 -100 2/addTemporaryActor {{ModId}}_Barco 192 96 12 17 1 false/pause 400/question fork0 \"¿Zarpamos rumbo a Benidorm?#¡Sí, capitán!#Todavía no\"/fork {{ModId}}_Ida_Si/eventSeen {{ModId}}_Zarpar_Ida false/globalFade/viewport -1000 -1000/changeLocation {{ModId}}_Travesia_Vuelta/end warpOut",
+        "{{ModId}}_Ida_Si": "playSound waterSlosh/move {{ModId}}_Barco 18 0 1/playSound waterSlosh/pause 600/eventSeen {{ModId}}_Zarpar_Ida false/globalFade/viewport -1000 -1000/end warpOut"
+      }
+    },
+    {
+      "LogName": "Eventos vacios Vuelta",
+      "Action": "Load",
+      "Target": "Data/Events/{{ModId}}_Travesia_Vuelta",
+      "FromFile": "assets/CaptainG/data/blank.json"
+    },
+    {
+      "LogName": "Viaje Vuelta",
+      "Action": "EditData",
+      "Target": "Data/Events/{{ModId}}_Travesia_Vuelta",
+      "Entries": {
+        "{{ModId}}_Zarpar_Vuelta/": "continue/22 14/farmer -100 -100 2/addTemporaryActor {{ModId}}_Barco 192 96 31 17 3 false/pause 400/question fork0 \"¿Volvemos al Valle?#¡Sí, capitán!#Todavía no\"/fork {{ModId}}_Vuelta_Si/eventSeen {{ModId}}_Zarpar_Vuelta false/globalFade/viewport -1000 -1000/changeLocation {{ModId}}_Travesia_Ida/end warpOut",
+        "{{ModId}}_Vuelta_Si": "playSound waterSlosh/move {{ModId}}_Barco -18 0 3/playSound waterSlosh/pause 600/eventSeen {{ModId}}_Zarpar_Vuelta false/globalFade/viewport -1000 -1000/end warpOut"
+      }
+    },
+    {
+      "LogName": "Permitir repetir el viaje",
+      "Action": "EditData",
+      "Target": "Data/TriggerActions",
+      "Entries": {
+        "{{ModId}}_ResetViaje": {
+          "Id": "{{ModId}}_ResetViaje",
+          "Trigger": "LocationChanged",
+          "Actions": [
+            "MarkEventSeen Current {{ModId}}_Zarpar_Ida false",
+            "MarkEventSeen Current {{ModId}}_Zarpar_Vuelta false"
+          ]
+        }
+      }
     }
   ]
 }

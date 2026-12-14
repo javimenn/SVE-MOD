@@ -4,6 +4,7 @@ Uso: python bdm_art.py <salida.png> <salida.json>
 """
 import json
 import math
+import os
 import random
 import sys
 
@@ -124,6 +125,20 @@ add("water0", water_tile(WATER, 1), WATER_P)
 add("water1", water_tile(WATER, 2), WATER_P)
 add("water_deep", water_tile(sh(WATER, .82), 3, 3), WATER_P)
 add("water_port", water_tile(C("3f86a8"), 4), WATER_P)
+
+
+add("water_deep_b", water_tile(sh(WATER, .82), 9, 3), WATER_P)
+add("water_port_b", water_tile(C("3f86a8"), 11), WATER_P)
+
+SKY = C("a8dcf4")
+im, d = solid(SKY)
+add("sky", im)
+im2 = im.copy()
+d2 = ImageDraw.Draw(im2)
+d2.ellipse((1, 7, 9, 13), fill=WHITE)
+d2.ellipse((5, 4, 13, 13), fill=WHITE)
+d2.ellipse((9, 8, 15, 13), fill=WHITE)
+add("sky_cloud", im2)
 
 PAVE = C("e2dccb")
 for v in range(2):
@@ -840,6 +855,131 @@ def _(im, d):
     d.line((70, 12, 80, 38), fill=C("6b6252"))
     d.line((30, 28, 40, 40), fill=C("6b6252"))
     d.rectangle((62, 0, 63, 5), fill=WHITE)  # torreta
+
+
+# =====================================================================
+# PAREDES INVISIBLES, ALTURA DE MUELLES, INFECCION, VIAJE
+# =====================================================================
+ASSET_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
+
+
+@asset("wall")
+def _(im, d):
+    pass  # transparente: en Buildings actua como pared invisible
+
+
+def pier_side(left):
+    im = Image.new("RGBA", (T, T))
+    d = ImageDraw.Draw(im)
+    x = 11 if left else 0
+    d.rectangle((x, 0, x + 4, 15), fill=C("6b4423"), outline=OUT)          # viga lateral
+    d.line((x + 1, 0, x + 1, 15), fill=C("a87444"))
+    d.rectangle((x + 1, 9, x + 3, 15), fill=C("3f2a18"))                   # poste
+    d.rectangle((x - 3 if left else x + 5, 2, x - 1 if left else x + 7, 15), fill=(10, 30, 60, 90))
+    return im
+
+
+add("pier_side_l", pier_side(True))
+add("pier_side_r", pier_side(False))
+
+
+@asset("pier_face")
+def _(im, d):
+    d.rectangle((0, 0, 15, 5), fill=C("7a4f2a"), outline=OUT)
+    d.line((0, 1, 15, 1), fill=C("b98552"))
+    for x in (1, 11):
+        d.rectangle((x, 6, x + 3, 13), fill=C("4a3018"), outline=OUT)
+        d.line((x - 1, 14, x + 4, 14), fill=C("bfe4f8"))
+    d.rectangle((0, 6, 15, 9), fill=(10, 30, 60, 90))
+
+
+@asset("quay_face")
+def _(im, d):
+    d.rectangle((0, 0, 15, 9), fill=C("8d8a82"))
+    for y in (0, 5):
+        d.line((0, y, 15, y), fill=C("5e5b55"))
+    for x, y0 in ((3, 0), (11, 0), (7, 5), (15, 5)):
+        d.line((x, y0, x, y0 + 4), fill=C("5e5b55"))
+    d.line((0, 10, 15, 10), fill=C("3f6a48"))
+    d.line((0, 11, 15, 11), fill=C("bfe4f8"))
+    d.rectangle((0, 12, 15, 15), fill=(10, 30, 60, 80))
+
+
+# ---- infeccion verde (discreta) ----
+SL1, SL2, SL3 = C("5fd13a", 190), C("2f8f2a", 210), C("c8ff70", 230)
+
+
+def goo(seed):
+    im = Image.new("RGBA", (T, T))
+    d = ImageDraw.Draw(im)
+    r = random.Random(seed)
+    cx, cy = r.randint(5, 10), r.randint(6, 10)
+    d.ellipse((cx - 4, cy - 2, cx + 4, cy + 2), fill=SL2)
+    d.ellipse((cx - 2, cy - 1, cx + 2, cy + 1), fill=SL1)
+    for _ in range(3):   # venas
+        x, y = cx, cy
+        for _ in range(r.randint(3, 6)):
+            x += r.choice((-1, 1))
+            y += r.choice((-1, 0, 1))
+            if 0 <= x < 16 and 0 <= y < 16:
+                d.point((x, y), fill=SL2)
+    for _ in range(3):
+        d.point((r.randint(1, 14), r.randint(1, 14)), fill=SL3)
+    d.point((cx - 1, cy - 1), fill=SL3)
+    return im
+
+
+for i in range(4):
+    add(f"goo{i}", goo(100 + i))
+
+
+def vine(seed):
+    im = Image.new("RGBA", (T, T))
+    d = ImageDraw.Draw(im)
+    r = random.Random(seed)
+    for _ in range(3):
+        x = r.randint(2, 13)
+        for y in range(0, r.randint(7, 15)):
+            x = max(1, min(14, x + r.choice((-1, 0, 0, 1))))
+            d.point((x, y), fill=C("2f7a2a"))
+            if y % 3 == 0:
+                d.point((x + r.choice((-1, 1)), y), fill=C("4fae34"))
+        d.rectangle((x, y, x + 1, y + 1), fill=SL3)
+    return im
+
+
+for i in range(3):
+    add(f"vine{i}", vine(200 + i))
+
+
+# ---- barco del Capitan G (arte original del mod) y el propio Capitan ----
+def muelle_boat():
+    a = Image.open(os.path.join(ASSET_DIR, "z_Benidorm_muelle.png")).convert("RGBA")
+    return a.crop((0, 32, 192, 128))
+
+
+add("ferry", muelle_boat(), {"Action": "Warp 2 25 Benidorm.Isla_Travesia_Vuelta"})
+
+
+def captain_frame():
+    a = Image.open(os.path.join(ASSET_DIR, "CaptainG", "sprites.png")).convert("RGBA")
+    return a.crop((0, 0, 16, 32))
+
+
+add("captain", captain_frame(), {"Action": "Warp 2 25 Benidorm.Isla_Travesia_Vuelta"})
+
+
+def banner(name, text, w):
+    small = Image.new("RGBA", (w * 8, 16))
+    d = ImageDraw.Draw(small)
+    d.rounded_rectangle((0, 1, w * 8 - 1, 14), 4, fill=C("2f5fa8"), outline=C("ffffff"))
+    tw = d.textlength(text)
+    d.text(((w * 8 - tw) / 2, 2), text, fill=C("fff4b0"))
+    add(name, small.resize((w * 16, 32), Image.NEAREST))
+
+
+banner("banner_ida", "RUMBO A BENIDORM...", 18)
+banner("banner_vuelta", "VOLVIENDO AL VALLE...", 18)
 
 
 # =====================================================================

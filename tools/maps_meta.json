@@ -52,15 +52,33 @@
   "h": 36,
   "arrive": [
    23,
-   29
+   30
   ],
   "actions": [
    [
     24,
     15,
     "Buildings",
-    "Message \"Puerto de Benidorm. Salidas a la Isla cada d\u00eda. Mira el tabl\u00f3n de la lonja.\""
+    "Message \"Puerto de Benidorm. Para volver al Valle, habla con el Capit\u00e1n G en el muelle.\""
    ]
   ]
+ },
+ "Travesia_Ida": {
+  "w": 44,
+  "h": 28,
+  "arrive": [
+   2,
+   25
+  ],
+  "actions": []
+ },
+ "Travesia_Vuelta": {
+  "w": 44,
+  "h": 28,
+  "arrive": [
+   2,
+   25
+  ],
+  "actions": []
  }
 }
