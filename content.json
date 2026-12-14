@@ -108,45 +108,9 @@
   ],
   "Changes": [
     {
-      "LogName": "Mapa Levante",
-      "Action": "Load",
-      "Target": "Maps/{{ModId}}_Levante",
-      "FromFile": "assets/Levante.tmx"
-    },
-    {
-      "LogName": "Localizacion Levante",
-      "Action": "EditData",
-      "Target": "Data/Locations",
-      "Entries": {
-        "{{ModId}}_Levante": {
-          "DisplayName": "Playa de Levante",
-          "DefaultArrivalTile": {
-            "X": 6,
-            "Y": 31
-          },
-          "CreateOnLoad": {
-            "MapPath": "Maps/{{ModId}}_Levante",
-            "AlwaysActive": false
-          },
-          "Fish": [
-            {
-              "Id": "Anchoa",
-              "ItemId": "(O)129",
-              "Chance": 0.3
-            },
-            {
-              "Id": "Sardina",
-              "ItemId": "(O)131",
-              "Chance": 0.3
-            },
-            {
-              "Id": "Pargo",
-              "ItemId": "(O)150",
-              "Chance": 0.2
-            }
-          ]
-        }
-      }
+      "LogName": "Benidorm - mapas",
+      "Action": "Include",
+      "FromFile": "assets/Benidorm/maps.json"
     },
     {
       "LogName": "Despejar orilla para el muelle",
@@ -238,27 +202,7 @@
       },
       "Update": "OnLocationChange",
       "AddWarps": [
-        "{{Query: {{PierX}} + 5}} {{Query: {{PierY}} + 6}} {{ModId}}_Levante 6 31"
-      ]
-    },
-    {
-      "LogName": "Vuelta de Benidorm y cartel",
-      "Action": "EditMap",
-      "Target": "Maps/{{ModId}}_Levante",
-      "AddWarps": [
-        "7 31 Beach {{Query: {{PierX}} + 4}} {{Query: {{PierY}} + 6}}"
-      ],
-      "MapTiles": [
-        {
-          "Position": {
-            "X": 31,
-            "Y": 12
-          },
-          "Layer": "Buildings",
-          "SetProperties": {
-            "Action": "Message \"¡Bienvenido a Benidorm! Playa de Levante. Más zonas muy pronto.\""
-          }
-        }
+        "{{Query: {{PierX}} + 5}} {{Query: {{PierY}} + 6}} {{ModId}}_Puerto 23 29"
       ]
     },
     {

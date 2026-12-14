@@ -1,0 +1,66 @@
+{
+ "Levante": {
+  "w": 80,
+  "h": 51,
+  "arrive": [
+   1,
+   23
+  ],
+  "actions": [
+   [
+    12,
+    15,
+    "Buildings",
+    "Message \"Playa de Levante: 2 km de arena dorada. \u00a1No olvides la crema solar!\""
+   ]
+  ]
+ },
+ "Poniente": {
+  "w": 72,
+  "h": 56,
+  "arrive": [
+   70,
+   28
+  ],
+  "actions": [
+   [
+    64,
+    20,
+    "Buildings",
+    "Message \"Playa de Poniente: tranquila, con vistas al Intempo y a la Sierra Helada.\""
+   ]
+  ]
+ },
+ "Casco": {
+  "w": 56,
+  "h": 46,
+  "arrive": [
+   27,
+   36
+  ],
+  "actions": [
+   [
+    20,
+    36,
+    "Buildings",
+    "Message \"Balc\u00f3n del Mediterr\u00e1neo. Bajando por la escalera se llega al puerto.\""
+   ]
+  ]
+ },
+ "Puerto": {
+  "w": 48,
+  "h": 36,
+  "arrive": [
+   23,
+   29
+  ],
+  "actions": [
+   [
+    24,
+    15,
+    "Buildings",
+    "Message \"Puerto de Benidorm. Salidas a la Isla cada d\u00eda. Mira el tabl\u00f3n de la lonja.\""
+   ]
+  ]
+ }
+}

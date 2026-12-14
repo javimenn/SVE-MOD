@@ -1,0 +1,230 @@
+{
+  "Changes": [
+    {
+      "LogName": "Mapa Levante",
+      "Action": "Load",
+      "Target": "Maps/{{ModId}}_Levante",
+      "FromFile": "assets/Benidorm/Levante.tmx"
+    },
+    {
+      "LogName": "Localizacion Levante",
+      "Action": "EditData",
+      "Target": "Data/Locations",
+      "Entries": {
+        "{{ModId}}_Levante": {
+          "DisplayName": "Playa de Levante",
+          "DefaultArrivalTile": {
+            "X": 1,
+            "Y": 23
+          },
+          "CreateOnLoad": {
+            "MapPath": "Maps/{{ModId}}_Levante",
+            "AlwaysActive": false
+          },
+          "Fish": [
+            {
+              "Id": "Anchoa",
+              "ItemId": "(O)129",
+              "Chance": 0.3
+            },
+            {
+              "Id": "Sardina",
+              "ItemId": "(O)131",
+              "Chance": 0.3
+            },
+            {
+              "Id": "Pargo",
+              "ItemId": "(O)150",
+              "Chance": 0.2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "LogName": "Carteles Levante",
+      "Action": "EditMap",
+      "Target": "Maps/{{ModId}}_Levante",
+      "MapTiles": [
+        {
+          "Position": {
+            "X": 12,
+            "Y": 15
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Action": "Message \"Playa de Levante: 2 km de arena dorada. ¡No olvides la crema solar!\""
+          }
+        }
+      ]
+    },
+    {
+      "LogName": "Mapa Poniente",
+      "Action": "Load",
+      "Target": "Maps/{{ModId}}_Poniente",
+      "FromFile": "assets/Benidorm/Poniente.tmx"
+    },
+    {
+      "LogName": "Localizacion Poniente",
+      "Action": "EditData",
+      "Target": "Data/Locations",
+      "Entries": {
+        "{{ModId}}_Poniente": {
+          "DisplayName": "Playa de Poniente",
+          "DefaultArrivalTile": {
+            "X": 70,
+            "Y": 28
+          },
+          "CreateOnLoad": {
+            "MapPath": "Maps/{{ModId}}_Poniente",
+            "AlwaysActive": false
+          },
+          "Fish": [
+            {
+              "Id": "Anchoa",
+              "ItemId": "(O)129",
+              "Chance": 0.3
+            },
+            {
+              "Id": "Sardina",
+              "ItemId": "(O)131",
+              "Chance": 0.3
+            },
+            {
+              "Id": "Pargo",
+              "ItemId": "(O)150",
+              "Chance": 0.2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "LogName": "Carteles Poniente",
+      "Action": "EditMap",
+      "Target": "Maps/{{ModId}}_Poniente",
+      "MapTiles": [
+        {
+          "Position": {
+            "X": 64,
+            "Y": 20
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Action": "Message \"Playa de Poniente: tranquila, con vistas al Intempo y a la Sierra Helada.\""
+          }
+        }
+      ]
+    },
+    {
+      "LogName": "Mapa Casco",
+      "Action": "Load",
+      "Target": "Maps/{{ModId}}_Casco",
+      "FromFile": "assets/Benidorm/Casco.tmx"
+    },
+    {
+      "LogName": "Localizacion Casco",
+      "Action": "EditData",
+      "Target": "Data/Locations",
+      "Entries": {
+        "{{ModId}}_Casco": {
+          "DisplayName": "Casco Antiguo de Benidorm",
+          "DefaultArrivalTile": {
+            "X": 27,
+            "Y": 36
+          },
+          "CreateOnLoad": {
+            "MapPath": "Maps/{{ModId}}_Casco",
+            "AlwaysActive": false
+          }
+        }
+      }
+    },
+    {
+      "LogName": "Carteles Casco",
+      "Action": "EditMap",
+      "Target": "Maps/{{ModId}}_Casco",
+      "MapTiles": [
+        {
+          "Position": {
+            "X": 20,
+            "Y": 36
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Action": "Message \"Balcón del Mediterráneo. Bajando por la escalera se llega al puerto.\""
+          }
+        }
+      ]
+    },
+    {
+      "LogName": "Mapa Puerto",
+      "Action": "Load",
+      "Target": "Maps/{{ModId}}_Puerto",
+      "FromFile": "assets/Benidorm/Puerto.tmx"
+    },
+    {
+      "LogName": "Localizacion Puerto",
+      "Action": "EditData",
+      "Target": "Data/Locations",
+      "Entries": {
+        "{{ModId}}_Puerto": {
+          "DisplayName": "Puerto de Benidorm",
+          "DefaultArrivalTile": {
+            "X": 23,
+            "Y": 29
+          },
+          "CreateOnLoad": {
+            "MapPath": "Maps/{{ModId}}_Puerto",
+            "AlwaysActive": false
+          },
+          "Fish": [
+            {
+              "Id": "Sardina",
+              "ItemId": "(O)131",
+              "Chance": 0.35
+            },
+            {
+              "Id": "Pulpo",
+              "ItemId": "(O)149",
+              "Chance": 0.15
+            },
+            {
+              "Id": "Anchoa",
+              "ItemId": "(O)129",
+              "Chance": 0.25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "LogName": "Carteles Puerto",
+      "Action": "EditMap",
+      "Target": "Maps/{{ModId}}_Puerto",
+      "MapTiles": [
+        {
+          "Position": {
+            "X": 24,
+            "Y": 15
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Action": "Message \"Puerto de Benidorm. Salidas a la Isla cada día. Mira el tablón de la lonja.\""
+          }
+        }
+      ]
+    },
+    {
+      "LogName": "Puerto - vuelta a la playa del Valle",
+      "Action": "EditMap",
+      "Target": "Maps/{{ModId}}_Puerto",
+      "AddWarps": [
+        "22 32 Beach {{Query: {{PierX}} + 4}} {{Query: {{PierY}} + 6}}",
+        "23 32 Beach {{Query: {{PierX}} + 4}} {{Query: {{PierY}} + 6}}",
+        "24 32 Beach {{Query: {{PierX}} + 4}} {{Query: {{PierY}} + 6}}",
+        "25 32 Beach {{Query: {{PierX}} + 4}} {{Query: {{PierY}} + 6}}"
+      ]
+    }
+  ]
+}
