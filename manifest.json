@@ -1,0 +1,18 @@
+{
+  "Name": "Benidorm - La Isla",
+  "Author": "Tu nombre",
+  "Version": "0.4.0",
+  "Description": "Tras completar el Centro Cívico, el muelle cerrado de la playa reabre y un barco te lleva a Benidorm. Fase 1.",
+  "UniqueID": "Benidorm.Isla",
+  "MinimumApiVersion": "4.0.0",
+  "ContentPackFor": {
+    "UniqueID": "Pathoschild.ContentPatcher",
+    "MinimumVersion": "2.0.0"
+  },
+  "Dependencies": [
+    {
+      "UniqueID": "FlashShifter.StardewValleyExpandedCP",
+      "IsRequired": false
+    }
+  ]
+}

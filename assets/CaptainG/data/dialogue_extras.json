@@ -1,0 +1,46 @@
+{
+  "Changes": [
+    {
+      "LogName": "Captain G - dialogo especial",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/{{CaptainG}}",
+      "Entries": {
+        "Introduction": "{{i18n:extra.intro}}",
+        "FishShop": "{{i18n:extra.shop.0}}",
+        "FishShop4": "{{i18n:extra.shop.4}}",
+        "FishShop8": "{{i18n:extra.shop.8}}",
+        "Saloon": "{{i18n:extra.saloon.0}}",
+        "Saloon6": "{{i18n:extra.saloon.6}}",
+        "Town": "{{i18n:extra.town.0}}",
+        "Town6": "{{i18n:extra.town.6}}",
+        "spring_1": "{{i18n:extra.season.spring}}",
+        "summer_1": "{{i18n:extra.season.summer}}",
+        "fall_1": "{{i18n:extra.season.fall}}",
+        "winter_1": "{{i18n:extra.season.winter}}",
+        "GreenRain": "{{i18n:extra.greenrain}}",
+        "DumpsterDiveComment": "{{i18n:extra.dumpster}}",
+        "HitBySlingshot": "{{i18n:extra.slingshot}}"
+      }
+    },
+    {
+      "LogName": "Captain G - dialogo de lluvia",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/rainy",
+      "Entries": {
+        "{{CaptainG}}": "{{i18n:extra.rain}}"
+      }
+    },
+    {
+      "LogName": "Captain G - frases en paradas del horario",
+      "Action": "EditData",
+      "Target": "Strings/schedules/{{CaptainG}}",
+      "Entries": {
+        "breakfast": "{{i18n:sched.breakfast}}",
+        "lunch": "{{i18n:sched.lunch}}",
+        "sunset": "{{i18n:sched.sunset}}",
+        "boat": "{{i18n:sched.boat}}",
+        "plaza": "{{i18n:sched.plaza}}"
+      }
+    }
+  ]
+}

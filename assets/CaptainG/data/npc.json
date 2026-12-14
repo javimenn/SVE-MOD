@@ -1,0 +1,58 @@
+{
+  "Changes": [
+    {
+      "LogName": "Captain G - Data/Characters (reemplaza a Capitan Toni)",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Entries": {
+        "{{CaptainG}}": {
+          "DisplayName": "Captain G",
+          "FormerCharacterNames": [
+            "{{ModId}}_Capitan"
+          ],
+          "Gender": "Male",
+          "Age": "Adult",
+          "Manner": "Polite",
+          "SocialAnxiety": "Outgoing",
+          "Optimism": "Positive",
+          "BirthSeason": "Summer",
+          "BirthDay": 12,
+          "HomeRegion": "Town",
+          "CanBeRomanced": false,
+          "ExcludeFromPerfectionScore": true,
+          "UnlockConditions": "ANY \"PLAYER_HAS_MAIL Any ccIsComplete\" \"PLAYER_HAS_MAIL Any ccMovieTheater\" {{ForceGSQ}}",
+          "Size": {
+            "X": 16,
+            "Y": 32
+          },
+          "MugShotSourceRect": {
+            "X": 0,
+            "Y": 0,
+            "Width": 16,
+            "Height": 24
+          },
+          "Home": [
+            {
+              "Id": "Default",
+              "Condition": null,
+              "Location": "FishShop",
+              "Tile": {
+                "X": 5,
+                "Y": 4
+              },
+              "Direction": "down"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "LogName": "Captain G - gustos de regalo",
+      "Action": "EditData",
+      "Target": "Data/NPCGiftTastes",
+      "Entries": {
+        "{{CaptainG}}": "¡Esto sí que es un tesoro, @! Con regalos así dan ganas de zarpar otra vez. ¡Gracias!/202 213 395 227/¡Ahoy! Justo lo que necesitaba, @. Gracias, marinero./-4 228 303 346 444/Mmm... no es lo mío, @, pero la intención cuenta./-75 -81/¿Y esto qué es? Hasta el pato lo miraría con desprecio./-20 169 170 171 172/Vaya, todo un detalle. Gracias, @.// "
+      }
+    }
+  ]
+}

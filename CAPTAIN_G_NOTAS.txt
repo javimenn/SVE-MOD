@@ -1,0 +1,7 @@
+CAPTAIN G (reemplaza a Capitan Toni) - v0.4.0
+- NPC: Benidorm.Isla_CaptainG (FormerCharacterNames migra el antiguo Benidorm.Isla_Capitan en partidas guardadas).
+- Vive en FishShop (casa de Willy). Willy NO se modifica.
+- Lun-Sab: puerto (muelle de PierX/PierY, se adapta a config.json). Sab tarde: Saloon. Domingo: paseo por el pueblo.
+- Casillas del puerto calculadas desde Muelle_abierto.tmx; casillas de Beach/Town/Saloon/FishShop sacadas de eventos vanilla.
+- A VERIFICAR en juego: Home de FishShop (5,4) y parada (5,8).
+- Textos: i18n/default.json. Datos: assets/CaptainG/data/*.json.

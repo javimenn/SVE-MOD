@@ -1,0 +1,61 @@
+{
+  "Changes": [
+    {
+      "LogName": "Captain G - horarios (primavera y otono)",
+      "Action": "EditData",
+      "Target": "Characters/schedules/{{CaptainG}}",
+      "Entries": {
+        "Mon": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0730 Beach 30 34 2/0830 Beach {{PortX}} {{PortY}} 0/1030 Beach {{PierMidX}} {{PierMidY}} 3/1130 Beach {{BoatX}} {{BoatY}} 1 \"Strings\\\\schedules\\\\{{CaptainG}}:boat\"/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{PortX}} {{PortY}} 0/1700 Beach 44 35 2 \"Strings\\\\schedules\\\\{{CaptainG}}:sunset\"/1900 FishShop 5 8 2",
+        "Tue": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0720 Beach 44 35 2/0900 Beach {{PortX}} {{PortY}} 0/1100 Beach {{PierNX}} {{PierNY}} 3/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{BoatX}} {{BoatY}} 1 \"Strings\\\\schedules\\\\{{CaptainG}}:boat\"/1630 Beach {{PortX}} {{PortY}} 0/1730 Beach 30 34 2 \"Strings\\\\schedules\\\\{{CaptainG}}:sunset\"/1930 FishShop 5 8 2",
+        "Wed": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0800 Beach {{PortX}} {{PortY}} 0/1000 Beach {{PierSX}} {{PierSY}} 3/1200 Beach 30 34 2/1400 Beach {{PortX}} {{PortY}} 0/1630 Beach {{PierNX}} {{PierNY}} 3/1800 Beach 28 35 1/1930 FishShop 5 8 2",
+        "Thu": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0730 Beach 28 35 1/0900 Beach {{PortX}} {{PortY}} 0/1130 Beach {{PierMidX}} {{PierMidY}} 3/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{PortX}} {{PortY}} 0/1700 Beach 30 34 2 \"Strings\\\\schedules\\\\{{CaptainG}}:sunset\"/1900 FishShop 5 8 2",
+        "Fri": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0800 Beach {{PortX}} {{PortY}} 0/1030 Beach {{PierMidX}} {{PierMidY}} 3/1230 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1330 Beach {{PortX}} {{PortY}} 0/1700 Beach {{BoatX}} {{BoatY}} 1 \"Strings\\\\schedules\\\\{{CaptainG}}:boat\"/1900 Beach 44 35 2 \"Strings\\\\schedules\\\\{{CaptainG}}:sunset\"/2030 FishShop 5 8 2",
+        "Sat": "0700 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0830 Beach {{PortX}} {{PortY}} 0/1100 Beach {{PierNX}} {{PierNY}} 3/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{PortX}} {{PortY}} 0/1630 Beach {{BoatX}} {{BoatY}} 1 \"Strings\\\\schedules\\\\{{CaptainG}}:boat\"/1730 Saloon 9 22 2/2230 FishShop 5 8 2",
+        "Sun": "0800 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0900 Town 50 68 2/1130 Town 51 58 2 \"Strings\\\\schedules\\\\{{CaptainG}}:plaza\"/1300 Saloon 9 22 2/1530 Town 49 64 2/1730 Town 37 70 2/1900 Beach 30 34 2 \"Strings\\\\schedules\\\\{{CaptainG}}:sunset\"/2030 FishShop 5 8 2",
+        "rain": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/1030 Beach {{PortX}} {{PortY}} 0/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{PortX}} {{PortY}} 0/1700 FishShop 5 8 2",
+        "default": "0800 FishShop 5 8 2/0900 Beach {{PortX}} {{PortY}} 0/1300 FishShop 5 8 2/1430 Beach {{PortX}} {{PortY}} 0/1800 FishShop 5 8 2"
+      },
+      "When": {
+        "Season": "Spring, Fall"
+      }
+    },
+    {
+      "LogName": "Captain G - horarios (verano)",
+      "Action": "EditData",
+      "Target": "Characters/schedules/{{CaptainG}}",
+      "Entries": {
+        "Mon": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0730 Beach 30 34 2/0830 Beach {{PortX}} {{PortY}} 0/1030 Beach {{PierMidX}} {{PierMidY}} 3/1130 Beach {{BoatX}} {{BoatY}} 1 \"Strings\\\\schedules\\\\{{CaptainG}}:boat\"/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{PortX}} {{PortY}} 0/1800 Beach 44 35 2 \"Strings\\\\schedules\\\\{{CaptainG}}:sunset\"/1900 FishShop 5 8 2",
+        "Tue": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0720 Beach 44 35 2/0900 Beach {{PortX}} {{PortY}} 0/1100 Beach {{PierNX}} {{PierNY}} 3/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{BoatX}} {{BoatY}} 1 \"Strings\\\\schedules\\\\{{CaptainG}}:boat\"/1730 Beach {{PortX}} {{PortY}} 0/1830 Beach 30 34 2 \"Strings\\\\schedules\\\\{{CaptainG}}:sunset\"/1930 FishShop 5 8 2",
+        "Wed": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0800 Beach {{PortX}} {{PortY}} 0/1000 Beach {{PierSX}} {{PierSY}} 3/1200 Beach 30 34 2/1400 Beach {{PortX}} {{PortY}} 0/1730 Beach {{PierNX}} {{PierNY}} 3/1900 Beach 28 35 1/1930 FishShop 5 8 2",
+        "Thu": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0730 Beach 28 35 1/0900 Beach {{PortX}} {{PortY}} 0/1130 Beach {{PierMidX}} {{PierMidY}} 3/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{PortX}} {{PortY}} 0/1800 Beach 30 34 2 \"Strings\\\\schedules\\\\{{CaptainG}}:sunset\"/1900 FishShop 5 8 2",
+        "Fri": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0800 Beach {{PortX}} {{PortY}} 0/1030 Beach {{PierMidX}} {{PierMidY}} 3/1230 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1330 Beach {{PortX}} {{PortY}} 0/1800 Beach {{BoatX}} {{BoatY}} 1 \"Strings\\\\schedules\\\\{{CaptainG}}:boat\"/2000 Beach 44 35 2 \"Strings\\\\schedules\\\\{{CaptainG}}:sunset\"/2030 FishShop 5 8 2",
+        "Sat": "0700 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0830 Beach {{PortX}} {{PortY}} 0/1100 Beach {{PierNX}} {{PierNY}} 3/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{PortX}} {{PortY}} 0/1630 Beach {{BoatX}} {{BoatY}} 1 \"Strings\\\\schedules\\\\{{CaptainG}}:boat\"/1730 Saloon 9 22 2/2230 FishShop 5 8 2",
+        "Sun": "0800 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0900 Town 50 68 2/1130 Town 51 58 2 \"Strings\\\\schedules\\\\{{CaptainG}}:plaza\"/1300 Saloon 9 22 2/1530 Town 49 64 2/1730 Town 37 70 2/2000 Beach 30 34 2 \"Strings\\\\schedules\\\\{{CaptainG}}:sunset\"/2030 FishShop 5 8 2",
+        "rain": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/1030 Beach {{PortX}} {{PortY}} 0/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{PortX}} {{PortY}} 0/1700 FishShop 5 8 2",
+        "default": "0800 FishShop 5 8 2/0900 Beach {{PortX}} {{PortY}} 0/1300 FishShop 5 8 2/1430 Beach {{PortX}} {{PortY}} 0/1800 FishShop 5 8 2"
+      },
+      "When": {
+        "Season": "Summer"
+      }
+    },
+    {
+      "LogName": "Captain G - horarios (invierno)",
+      "Action": "EditData",
+      "Target": "Characters/schedules/{{CaptainG}}",
+      "Entries": {
+        "Mon": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0730 Beach 30 34 2/0830 Beach {{PortX}} {{PortY}} 0/1030 Beach {{PierMidX}} {{PierMidY}} 3/1130 Beach {{BoatX}} {{BoatY}} 1 \"Strings\\\\schedules\\\\{{CaptainG}}:boat\"/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{PortX}} {{PortY}} 0/1700 FishShop 5 8 2",
+        "Tue": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0720 Beach 44 35 2/0900 Beach {{PortX}} {{PortY}} 0/1100 Beach {{PierNX}} {{PierNY}} 3/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{BoatX}} {{BoatY}} 1 \"Strings\\\\schedules\\\\{{CaptainG}}:boat\"/1530 Beach {{PortX}} {{PortY}} 0/1730 FishShop 5 8 2",
+        "Wed": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0800 Beach {{PortX}} {{PortY}} 0/1000 Beach {{PierSX}} {{PierSY}} 3/1200 Beach 30 34 2/1400 Beach {{PortX}} {{PortY}} 0/1530 Beach {{PierNX}} {{PierNY}} 3/1800 FishShop 5 8 2",
+        "Thu": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0730 Beach 28 35 1/0900 Beach {{PortX}} {{PortY}} 0/1130 Beach {{PierMidX}} {{PierMidY}} 3/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{PortX}} {{PortY}} 0/1700 FishShop 5 8 2",
+        "Fri": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0800 Beach {{PortX}} {{PortY}} 0/1030 Beach {{PierMidX}} {{PierMidY}} 3/1230 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1330 Beach {{PortX}} {{PortY}} 0/1600 Beach {{BoatX}} {{BoatY}} 1 \"Strings\\\\schedules\\\\{{CaptainG}}:boat\"/1900 FishShop 5 8 2",
+        "Sat": "0700 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0830 Beach {{PortX}} {{PortY}} 0/1100 Beach {{PierNX}} {{PierNY}} 3/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{PortX}} {{PortY}} 0/1530 Beach {{BoatX}} {{BoatY}} 1 \"Strings\\\\schedules\\\\{{CaptainG}}:boat\"/1730 Saloon 9 22 2/2230 FishShop 5 8 2",
+        "Sun": "0800 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/0900 Town 50 68 2/1130 Town 51 58 2 \"Strings\\\\schedules\\\\{{CaptainG}}:plaza\"/1300 Saloon 9 22 2/1530 Town 49 64 2/1730 Town 37 70 2/1900 FishShop 5 8 2",
+        "rain": "0640 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:breakfast\"/1030 Beach {{PortX}} {{PortY}} 0/1300 FishShop 5 8 2 \"Strings\\\\schedules\\\\{{CaptainG}}:lunch\"/1430 Beach {{PortX}} {{PortY}} 0/1700 FishShop 5 8 2",
+        "default": "0800 FishShop 5 8 2/0900 Beach {{PortX}} {{PortY}} 0/1300 FishShop 5 8 2/1430 Beach {{PortX}} {{PortY}} 0/1800 FishShop 5 8 2"
+      },
+      "When": {
+        "Season": "Winter"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "Changes": [
+    {
+      "LogName": "Captain G - dialogo diario",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/{{CaptainG}}",
+      "Entries": {
+        "Mon": "{{i18n:phrase.Mon.{{WeekType}}}}",
+        "Mon2": "{{i18n:phrase.Mon.{{WeekType}}}}#$b#{{i18n:tier2.Mon}}",
+        "Mon4": "{{i18n:phrase.Mon.{{WeekType}}}}#$b#{{i18n:tier4.Mon}}",
+        "Mon6": "{{i18n:phrase.Mon.{{WeekType}}}}#$b#{{i18n:tier6.Mon}}",
+        "Mon8": "{{i18n:phrase.Mon.{{WeekType}}}}#$b#{{i18n:tier8.Mon}}",
+        "Tue": "{{i18n:phrase.Tue.{{WeekType}}}}",
+        "Tue2": "{{i18n:phrase.Tue.{{WeekType}}}}#$b#{{i18n:tier2.Tue}}",
+        "Tue4": "{{i18n:phrase.Tue.{{WeekType}}}}#$b#{{i18n:tier4.Tue}}",
+        "Tue6": "{{i18n:phrase.Tue.{{WeekType}}}}#$b#{{i18n:tier6.Tue}}",
+        "Tue8": "{{i18n:phrase.Tue.{{WeekType}}}}#$b#{{i18n:tier8.Tue}}",
+        "Wed": "{{i18n:phrase.Wed.{{WeekType}}}}",
+        "Wed2": "{{i18n:phrase.Wed.{{WeekType}}}}#$b#{{i18n:tier2.Wed}}",
+        "Wed4": "{{i18n:phrase.Wed.{{WeekType}}}}#$b#{{i18n:tier4.Wed}}",
+        "Wed6": "{{i18n:phrase.Wed.{{WeekType}}}}#$b#{{i18n:tier6.Wed}}",
+        "Wed8": "{{i18n:phrase.Wed.{{WeekType}}}}#$b#{{i18n:tier8.Wed}}",
+        "Thu": "{{i18n:phrase.Thu.{{WeekType}}}}",
+        "Thu2": "{{i18n:phrase.Thu.{{WeekType}}}}#$b#{{i18n:tier2.Thu}}",
+        "Thu4": "{{i18n:phrase.Thu.{{WeekType}}}}#$b#{{i18n:tier4.Thu}}",
+        "Thu6": "{{i18n:phrase.Thu.{{WeekType}}}}#$b#{{i18n:tier6.Thu}}",
+        "Thu8": "{{i18n:phrase.Thu.{{WeekType}}}}#$b#{{i18n:tier8.Thu}}",
+        "Fri": "{{i18n:phrase.Fri.{{WeekType}}}}",
+        "Fri2": "{{i18n:phrase.Fri.{{WeekType}}}}#$b#{{i18n:tier2.Fri}}",
+        "Fri4": "{{i18n:phrase.Fri.{{WeekType}}}}#$b#{{i18n:tier4.Fri}}",
+        "Fri6": "{{i18n:phrase.Fri.{{WeekType}}}}#$b#{{i18n:tier6.Fri}}",
+        "Fri8": "{{i18n:phrase.Fri.{{WeekType}}}}#$b#{{i18n:tier8.Fri}}",
+        "Sat": "{{i18n:phrase.Sat.{{WeekType}}}}",
+        "Sat2": "{{i18n:phrase.Sat.{{WeekType}}}}#$b#{{i18n:tier2.Sat}}",
+        "Sat4": "{{i18n:phrase.Sat.{{WeekType}}}}#$b#{{i18n:tier4.Sat}}",
+        "Sat6": "{{i18n:phrase.Sat.{{WeekType}}}}#$b#{{i18n:tier6.Sat}}",
+        "Sat8": "{{i18n:phrase.Sat.{{WeekType}}}}#$b#{{i18n:tier8.Sat}}",
+        "Sun": "{{i18n:phrase.Sun.{{WeekType}}}}",
+        "Sun2": "{{i18n:phrase.Sun.{{WeekType}}}}#$b#{{i18n:tier2.Sun}}",
+        "Sun4": "{{i18n:phrase.Sun.{{WeekType}}}}#$b#{{i18n:tier4.Sun}}",
+        "Sun6": "{{i18n:phrase.Sun.{{WeekType}}}}#$b#{{i18n:tier6.Sun}}",
+        "Sun8": "{{i18n:phrase.Sun.{{WeekType}}}}#$b#{{i18n:tier8.Sun}}"
+      }
+    }
+  ]
+}
