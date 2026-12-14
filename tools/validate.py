@@ -5,7 +5,7 @@ os.chdir(os.path.join(HERE, "..", "assets", "Benidorm"))
 meta = json.load(open(os.path.join(HERE, "maps_meta.json"), encoding="utf8"))
 errors = 0
 # llegadas desde otros mapas y accion del barco
-extra = {"Levante": [(1, 22)], "Poniente": [(70, 28)], "Casco": [(54, 24), (1, 24), (27, 44)],
+extra = {"Levante": [(1, 22)], "Poniente": [(70, 28)], "Casco": [(54, 24), (1, 24), (27, 44), (21, 2)], "AvMartinez": [(21, 51)],
          "Puerto": [(23, 6), (23, 30)]}
 for n, info in meta.items():
     s = open(n + ".tmx", encoding="utf8").read()
@@ -35,5 +35,15 @@ for n, info in meta.items():
     boat = [(x, y) for y in range(H) for x in range(W) if L["Buildings"][y][x] in actions and near(x, y)]
     print(f"{n}: alcanzables={len(seen)} agua={len(wet)} warps_malos={bad_warps} llegadas_malas={bad_arr} "
           f"carteles_malos={bad_sign} casillas_barco={len(boat)}")
+    # vista de depuracion: casillas transitables en magenta
+    from PIL import Image, ImageDraw
+    img = Image.open(os.path.join(HERE, "..", "previews", n + ".png")).convert("RGBA")
+    over = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dr = ImageDraw.Draw(over)
+    for x, y in seen:
+        dr.rectangle((x * 16 + 3, y * 16 + 3, x * 16 + 12, y * 16 + 12), fill=(255, 0, 255, 120))
+    dbg = os.environ.get("BDM_DEBUG")
+    if dbg:
+        Image.alpha_composite(img, over).convert("RGB").save(os.path.join(dbg, n + "_walk.png"))
     errors += bool(wet or bad_warps or bad_arr or bad_sign or (n == "Puerto" and not boat))
 print("ERRORES:", errors)

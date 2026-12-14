@@ -11,7 +11,8 @@
     12,
     15,
     "Buildings",
-    "Message \"Playa de Levante: 2 km de arena dorada. \u00a1No olvides la crema solar!\""
+    "Levante",
+    "Playa de Levante"
    ]
   ]
  },
@@ -27,7 +28,8 @@
     64,
     20,
     "Buildings",
-    "Message \"Playa de Poniente: tranquila, con vistas al Intempo y a la Sierra Helada.\""
+    "Poniente",
+    "Playa de Poniente"
    ]
   ]
  },
@@ -40,10 +42,18 @@
   ],
   "actions": [
    [
-    20,
-    36,
+    18,
+    35,
     "Buildings",
-    "Message \"Balc\u00f3n del Mediterr\u00e1neo. Bajando por la escalera se llega al puerto.\""
+    "Balcon",
+    "Balc\u00f3n del Mediterr\u00e1neo"
+   ],
+   [
+    19,
+    12,
+    "Buildings",
+    "AvMartinez",
+    "Av. Mart\u00ednez Alejos"
    ]
   ]
  },
@@ -59,7 +69,32 @@
     24,
     15,
     "Buildings",
-    "Message \"Puerto de Benidorm. Para volver al Valle, habla con el Capit\u00e1n G en el muelle.\""
+    "Puerto",
+    "Puerto"
+   ]
+  ]
+ },
+ "AvMartinez": {
+  "w": 44,
+  "h": 54,
+  "arrive": [
+   21,
+   51
+  ],
+  "actions": [
+   [
+    1,
+    35,
+    "Buildings",
+    "Pato",
+    "\u00a1Cuac! Un patito verde escondido... \u00bfno es igual que el de la gorra del Capit\u00e1n G?"
+   ],
+   [
+    28,
+    51,
+    "Buildings",
+    "AvMartinez",
+    "Av. Mart\u00ednez Alejos"
    ]
   ]
  },

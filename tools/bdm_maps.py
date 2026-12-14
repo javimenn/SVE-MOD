@@ -16,6 +16,9 @@ TILES = json.load(open(os.path.join(HERE, "tiles.json")))
 COLS = TILES["cols"]
 AS = TILES["assets"]
 LOC = "Benidorm.Isla_"
+# edificios: sus filas altas (capa Front) tambien llevan pared para que no se pueda ir por detras
+STRUCTURES = ("church", "intempo", "ticket_kiosk", "chiringuito", "kiosk_ice", "lifeguard", "souvenir",
+              "av_elpino", "av_market", "av_shoes", "av_movil", "av_optica", "av_souvenir", "av_endhouse")
 LAYERS = ["Back", "Back1", "Buildings", "Front", "AlwaysFront"]
 WATER_NAMES = ("water0", "water1", "water_deep", "water_port")
 ANIM = {"water0": "water1", "water1": "water0", "water_deep": "water_deep_b", "water_port": "water_port_b"}
@@ -33,7 +36,7 @@ class M:
         s.L = {n: [[0] * w for _ in range(h)] for n in LAYERS}
         s.warps = []       # (x, y, destino, tx, ty)
         s.actions = []     # (x, y, layer, texto)
-        s.rng = random.Random(hash(name) % 100000)
+        s.rng = random.Random(sum(map(ord, name)))
 
     def set(s, layer, x, y, g):
         if 0 <= x < s.w and 0 <= y < s.h:
@@ -59,6 +62,23 @@ class M:
         for j in range(a["h"]):
             for i in range(a["w"]):
                 s.put("Front" if j < front else layer, x + i, y + j, name, i, j)
+                if j < front and name in STRUCTURES:
+                    s.solid(x + i, y + j)
+
+    def solid(s, x, y):
+        """Pared invisible si la casilla aun no bloquea."""
+        if not s.L["Buildings"][y][x]:
+            s.put("Buildings", x, y, "wall")
+
+    def seal(s, x, y, w, h):
+        for j in range(h):
+            for i in range(w):
+                s.solid(x + i, y + j)
+
+    def sign(s, x, y, key, text):
+        """Cartel con nombre: texto en Strings/StringsFromMaps, clave en el tile."""
+        s.put("Buildings", x, y, "signpost")
+        s.actions.append((x, y, "Buildings", key, text))
 
     def sand(s, x, y, w, h):
         for j in range(h):
@@ -75,7 +95,7 @@ class M:
         """Rellena con skyline las celdas vacias de Buildings encima de la 1a celda ocupada."""
         for x in range(s.w):
             col = [y for y in range(s.h) if s.L["Buildings"][y][x] or s.L["Front"][y][x]]
-            lim = min(min(col) if col else 0, limit)
+            lim = min(min(col) if col else limit, limit)
             for y in range(lim):
                 s.put("Buildings", x, y, "far0" if (x + y) % 3 else "far1")
 
@@ -93,6 +113,7 @@ def tower(m, x, gy, w, floors, style, door=None):
     for i in range(w):
         part = "L" if i == 0 else "R" if i == w - 1 else "M"
         m.put("Front", x + i, top, f"{style}_roof{part}")
+        m.solid(x + i, top)
         for j in range(1, floors + 1):
             b = {"L": "bodyL", "R": "bodyR", "M": "bodyM" if (i + j) % 2 else "bodyM2"}[part]
             m.put("Buildings", x + i, top + j, f"{style}_{b}")
@@ -106,6 +127,7 @@ def house(m, x, gy, w, floors, style, door=None):
     for i in range(w):
         part = "L" if i == 0 else "R" if i == w - 1 else "M"
         m.put("Front", x + i, ey - 1, "roofscape")
+        m.solid(x + i, ey - 1)
         m.put("Buildings", x + i, ey, f"eave{part}")
         for j in range(1, floors + 1):
             yy = ey + j
@@ -220,7 +242,7 @@ def beach_map(name, W, base, wave, towers, special):
             m.put("Front", x, y, m.rng.choice(["towel_a", "towel_b"]))
     # ---- bordes ----
     for y in range(base, shore_y):
-        m.put("Buildings", W - 1, y, "rock0" if y % 2 else "rock1")
+        m.put("Buildings", W - 1, y, "wall")
     return m, base, sand_y0, shore_y
 
 
@@ -256,11 +278,6 @@ def sp_volley(x):
 def sp_sea(m_island_x):
     def f(m, base, sy, shy, reserve):
         m.stamp(m_island_x, shy + 3, "island")
-        for j in range(9):
-            m.put("Buildings", m.w - 7, shy + j, "jetty0" if j % 2 else "jetty1")
-            m.put("Buildings", m.w - 6, shy + j, "jetty1" if j % 2 else "jetty0")
-        m.put("Buildings", m.w - 7, shy + 9, "rock_water")
-        m.put("Buildings", m.w - 6, shy + 9, "rock_water")
         m.stamp(18, shy + 6, "boat_blue")
         m.stamp(m.w // 2 - 10, shy + 8, "boat_red")
     return f
@@ -269,7 +286,7 @@ def sp_sea(m_island_x):
 def sp_intempo(x):
     def f(m, base, sy, shy, reserve):
         # Intempo ocupa 8x18: base en base+0
-        m.stamp(x, base - 17, "intempo", front=3)
+        m.stamp(x, base - 19, "intempo", front=3)
     return f
 
 
@@ -292,9 +309,8 @@ def make_levante():
     for y in list(range(base, base + 8)) + [base + 11]:
         m.put("Buildings", 0, y, "bollard")
     m.warp_edge([(0, base + 8), (0, base + 9), (0, base + 10)], "Casco", 54, 24)
-    m.actions.append((12, base + 1, "Buildings", 'Message "Playa de Levante: 2 km de arena dorada. ¡No olvides la crema solar!"'))
-    m.put("Buildings", 12, base + 1, "signpost")
-    m.backdrop(base)
+    m.sign(12, base + 1, "Levante", "Playa de Levante")
+    m.backdrop(base + 1)
     return m, (1, base + 9)
 
 
@@ -302,18 +318,17 @@ def make_poniente():
     towers = [(2, 6, 10, "tC"), (9, 6, 12, "tA"), (17, 5, 9, "tB"), (22, 5, 8, "tD"), (37, 7, 9, "tC"),
               (45, 6, 11, "tD"), (52, 6, 9, "tB"), (59, 6, 12, "tA"), (66, 5, 8, "tC")]
     m, base, sy, shy = beach_map("Poniente", 72, 19, ("poni_a", "poni_b"), towers,
-                                 [sp_intempo(28), sp_lifeguard(10), sp_chiringuito(48),
+                                 [sp_intempo(27), sp_lifeguard(10), sp_chiringuito(48),
                                   sp_ice(30), sp_volley(22), sp_sea(44)])
     # el borde de rocas va al oeste en Poniente
     for y in range(base, shy):
         m.set("Buildings", m.w - 1, y, 0)
-        m.put("Buildings", 0, y, "rock0" if y % 2 else "rock1")
+        m.put("Buildings", 0, y, "wall")
     for y in list(range(base, base + 8)) + [base + 11]:
         m.put("Buildings", m.w - 1, y, "bollard")
     m.warp_edge([(m.w - 1, base + 8), (m.w - 1, base + 9), (m.w - 1, base + 10)], "Casco", 1, 24)
-    m.put("Buildings", 8 + 56, base + 1, "signpost")
-    m.actions.append((64, base + 1, "Buildings", 'Message "Playa de Poniente: tranquila, con vistas al Intempo y a la Sierra Helada."'))
-    m.backdrop(base)
+    m.sign(64, base + 1, "Poniente", "Playa de Poniente")
+    m.backdrop(base + 1)
     return m, (m.w - 2, base + 9)
 
 
@@ -391,9 +406,21 @@ def make_casco():
     m.warp_edge([(W - 1, 22), (W - 1, 23), (W - 1, 24)], "Levante", 1, 22)
     m.warp_edge([(0, 22), (0, 23), (0, 24)], "Poniente", 70, 28)
     m.warp_edge([(x, 45) for x in range(26, 30)], "Puerto", 23, 6)
-    m.put("Buildings", 20, 36, "signpost")
-    m.actions.append((20, 36, "Buildings", 'Message "Balcón del Mediterráneo. Bajando por la escalera se llega al puerto."'))
+    m.sign(18, 35, "Balcon", "Balcón del Mediterráneo")
     m.backdrop(6)
+    # nada por detras de las casas ni de la iglesia
+    m.seal(0, 0, W, 12)
+    # camino trasero que baja a la Av. Martinez Alejos
+    for y in range(0, 17):
+        for x in range(20, 24):
+            m.put("Back", x, y, "stairs" if y < 12 else "plaza")
+            for layer in ("Buildings", "Front"):
+                m.set(layer, x, y, 0)
+    for y in range(0, 12):
+        m.put("Buildings", 19, y, "balustrade")
+        m.put("Buildings", 24, y, "balustrade") if not m.get("Buildings", 24, y) or y < 7 else None
+    m.sign(19, 12, "AvMartinez", "Av. Martínez Alejos")
+    m.warp_edge([(x, 0) for x in range(20, 24)], "AvMartinez", 21, 51)
     return m, (27, 36)
 
 
@@ -449,14 +476,90 @@ def make_puerto():
         m.put("Buildings", x, 20, "bollard")
     lamp(m, 20, 18)
     lamp(m, 28, 18)
-    m.put("Buildings", 24, 15, "signpost")
-    m.actions.append((24, 15, "Buildings", 'Message "Puerto de Benidorm. Para volver al Valle, habla con el Capitán G en el muelle."'))
+    m.sign(24, 15, "Puerto", "Puerto")
     for y in range(6, 22):
         m.put("Buildings", 0, y, "rock0" if y % 2 else "rock1")
         m.put("Buildings", W - 1, y, "rock0" if y % 2 else "rock1")
     m.warp_edge([(x, 0) for x in range(22, 26)], "Casco", 27, 44)
     m.backdrop(0)
+    # nada por detras de las casas del puerto
+    m.seal(1, 6, 20, 3)
+    m.seal(27, 6, 20, 3)
+    m.seal(13, 9, 1, 4)
     return m, (23, 30)
+
+
+# ------------------------------------------------------------------
+# Av. Martinez Alejos: calle peatonal con comercios a ambos lados
+# ------------------------------------------------------------------
+def make_av():
+    W, H = 44, 54
+    m = M("AvMartinez", W, H)
+    m.fill("Back", 0, 0, W, H, ["av_terra0", "av_terra1"])
+    m.fill("Back", 17, 9, 10, H - 9, ["av_cobble0", "av_cobble1"])
+    for y in range(9, H):
+        m.put("Back", 16, y, "av_curb")
+        m.put("Back", 27, y, "av_curb")
+    for y in (21, 35, 49):
+        m.fill("Back", 17, y, 10, 1, "av_curb")
+    # fondo: la casa blanca de tejado rojo, entre arboles
+    m.fill("Back", 0, 0, W, 9, "grass")
+    m.stamp(16, 2, "av_endhouse", front=2)
+    for x in (1, 4, 7, 10, 13, 28, 31, 34, 37, 40):
+        for y in (0, 3, 6):
+            if not m.occupied(x, y, 3, 3):
+                m.stamp(x, y, "tree")
+    m.seal(0, 0, W, 9)
+    # comercios (izquierda y derecha)
+    for gy, left, right in ((19, "av_elpino", "av_movil"), (33, "av_market", "av_optica"),
+                            (47, "av_shoes", "av_souvenir")):
+        m.stamp(3, gy - 9, left, front=2)
+        m.stamp(29, gy - 9, right, front=2)
+        # callejones junto a cada edificio cerrados con setos
+        for y in range(gy - 9, gy + 1):
+            for x in (1, 2):
+                m.put("Buildings", x, y, "bush")
+            for x in (41, 42):
+                m.put("Buildings", x, y, "bush")
+    # bordes del mapa
+    for y in range(9, H):
+        m.put("Buildings", 0, y, "bush")
+        m.put("Buildings", W - 1, y, "bush")
+    # mobiliario de la calle
+    for y in (13, 27, 41):
+        for x in (16, 27):
+            lamp_y = y + 3
+            for j in range(3):
+                m.put("Front" if j < 2 else "Buildings", x, lamp_y - 2 + j, "lantern", 0, j)
+    for x, y in ((15, 30), (28, 20), (28, 45), (15, 45)):
+        m.put("Front", x, y - 1, "trash", 0, 0)
+        m.put("Buildings", x, y, "trash", 0, 1)
+    for y in (19, 24, 33, 38, 47, 51):
+        m.put("Buildings", 16, y, "bollard")
+        m.put("Buildings", 27, y, "bollard")
+    for y in (22, 36, 50):
+        m.put("Back1", 15, y, "drain")
+        m.put("Back1", 28, y, "drain")
+    # el diente verde de la clinica, bien visible en la acera
+    m.stamp(13, 18, "green_tooth", front=2)
+    for x in (13, 15):
+        m.set("Front", x, 20, gid("green_tooth", x - 13, 2))
+        m.set("Buildings", x, 20, 0)
+    # ropa colgada en la puerta del minimarket y macetas
+    m.stamp(12, 33, "rack", front=1)
+    for x, y in ((3, 20), (10, 34), (30, 20), (40, 34), (3, 48), (40, 48)):
+        m.put("Buildings", x, y, "pot")
+    m.stamp(32, 49, "bench")
+    m.stamp(8, 49, "bench")
+    # easter egg: el patito verde escondido tras unas hojas, en un rincon
+    m.put("Buildings", 1, 35, "duck")
+    m.put("Front", 1, 35, "leaves")
+    for y in (34, 36):
+        m.put("Buildings", 1, y, "bush")
+    m.actions.append((1, 35, "Buildings", "Pato", "¡Cuac! Un patito verde escondido... ¿no es igual que el de la gorra del Capitán G?"))
+    m.sign(28, 51, "AvMartinez", "Av. Martínez Alejos")
+    m.warp_edge([(x, H - 1) for x in range(17, 27)], "Casco", 21, 2)
+    return m, (21, 51)
 
 
 # ------------------------------------------------------------------
@@ -612,7 +715,7 @@ def preview(m):
 def main():
     os.makedirs(OUTDIR, exist_ok=True)
     maps = {}
-    for fn in (make_levante, make_poniente, make_casco, make_puerto,
+    for fn in (make_levante, make_poniente, make_casco, make_puerto, make_av,
                lambda: make_travesia("Travesia_Ida", True), lambda: make_travesia("Travesia_Vuelta", False)):
         m, arrive = fn()
         if not m.name.startswith("Travesia"):

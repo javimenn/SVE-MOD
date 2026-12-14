@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 meta = json.load(open(os.path.join(HERE, "maps_meta.json"), encoding="utf8"))
 NAMES = {"Puerto": "Puerto de Benidorm", "Casco": "Casco Antiguo de Benidorm",
          "Levante": "Playa de Levante", "Poniente": "Playa de Poniente",
-         "Travesia_Ida": "Rumbo a Benidorm", "Travesia_Vuelta": "Volviendo al Valle"}
+         "AvMartinez": "Av. Martínez Alejos", "Travesia_Ida": "Rumbo a Benidorm", "Travesia_Vuelta": "Volviendo al Valle"}
 FISH = {
     "Levante": [("Anchoa", "(O)129", .3), ("Sardina", "(O)131", .3), ("Pargo", "(O)150", .2)],
     "Poniente": [("Anchoa", "(O)129", .3), ("Sardina", "(O)131", .3), ("Pargo", "(O)150", .2)],
@@ -12,6 +12,7 @@ FISH = {
     "Casco": [],
 }
 ch = []
+strings = {}
 for n, m in meta.items():
     ch.append({"LogName": f"Mapa {n}", "Action": "Load", "Target": f"Maps/{{{{ModId}}}}_{n}",
                "FromFile": f"assets/Benidorm/{n}.tmx"})
@@ -22,9 +23,15 @@ for n, m in meta.items():
     ch.append({"LogName": f"Localizacion {n}", "Action": "EditData", "Target": "Data/Locations",
                "Entries": {f"{{{{ModId}}}}_{n}": e}})
     if m["actions"]:
+        for x, y, layer, key, text in m["actions"]:
+            strings["{{ModId}}_Cartel_" + key] = text
         ch.append({"LogName": f"Carteles {n}", "Action": "EditMap", "Target": f"Maps/{{{{ModId}}}}_{n}",
-                   "MapTiles": [{"Position": {"X": x, "Y": y}, "Layer": l, "SetProperties": {"Action": t}}
-                                for x, y, l, t in m["actions"]]})
+                   "MapTiles": [{"Position": {"X": x, "Y": y}, "Layer": layer,
+                                 "SetProperties": {"Action": 'Message "{{ModId}}_Cartel_' + key + '"'}}
+                                for x, y, layer, key, text in m["actions"]]})
+strings.update(json.load(open(os.path.join(HERE, "muelle_strings.json"), encoding="utf8")))
+ch.append({"LogName": "Textos de carteles", "Action": "EditData", "Target": "Strings/StringsFromMaps",
+           "Entries": strings})
 
 ch.append({"LogName": "Barco en movimiento", "Action": "Load", "Target": "Characters/{{ModId}}_Barco",
            "FromFile": "assets/Benidorm/barco.png"})

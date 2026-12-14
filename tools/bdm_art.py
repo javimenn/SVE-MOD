@@ -8,7 +8,7 @@ import os
 import random
 import sys
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 T = 16
 COLS = 32
@@ -503,26 +503,52 @@ def _(im, d):
     d.rectangle((0, 172, 143, 175), fill=C("d8d0bc"))
 
 
-@asset("intempo", 8, 18)
+@asset("intempo", 10, 20)
 def _(im, d):
-    GL = C("3a5a7a")
-    GD = C("e0b040")
-    F = C("ece8e0")
-    # torres
-    for x0 in (4, 80):
-        d.rectangle((x0, 60, x0 + 43, 287), fill=F, outline=OUT)
-        for y in range(66, 280, 8):
-            d.rectangle((x0 + 4, y, x0 + 39, y + 5), fill=GL)
-            for x in range(x0 + 4, x0 + 40, 6):
-                d.line((x, y, x, y + 5), fill=sh(GL, 1.3))
-    # union en forma de "M" dorada arriba
-    d.polygon([(4, 60), (64, 0), (124, 60), (100, 60), (64, 26), (28, 60)], fill=GD, outline=OUT)
-    for i in range(4, 60, 6):
-        d.line((64 - i, i, 64 + i, i), fill=sh(GD, .85))
-    d.polygon([(48, 60), (64, 44), (80, 60), (80, 110), (64, 92), (48, 110)], fill=GD, outline=OUT)
-    # base
-    d.rectangle((0, 270, 127, 287), fill=C("c8c4bc"), outline=OUT)
-    d.rectangle((52, 272, 76, 287), fill=C("8fc0d8"), outline=OUT)
+    CREAM_ = C("efe0b0")
+    GOLD = C("c9a454")
+    GLASS = C("274a66")
+    DARK_ = C("5a4020")
+    for x0 in (0, 102):
+        d.rectangle((x0, 20, x0 + 57, 306), fill=GOLD, outline=OUT)
+        d.rectangle((x0 + 1, 21, x0 + 3, 305), fill=CREAM_)
+        d.rectangle((x0 + 54, 21, x0 + 56, 305), fill=CREAM_)
+        d.rectangle((x0, 20, x0 + 57, 24), fill=CREAM_, outline=OUT)
+        for y in range(28, 300, 8):
+            for x in range(x0 + 6, x0 + 52, 8):
+                d.rectangle((x, y, x + 5, y + 4), fill=GLASS)
+                d.line((x, y, x + 2, y), fill=C("6a9cc0"))
+            d.line((x0 + 4, y + 6, x0 + 53, y + 6), fill=sh(GOLD, .88))
+    # postes superiores
+    for x in (44, 109):
+        d.rectangle((x, 6, x + 7, 22), fill=CREAM_, outline=OUT)
+    # V central
+    d.polygon([(30, 14), (130, 14), (80, 114)], fill=DARK_, outline=OUT)
+    # balcones curvos apilados, cada vez mas estrechos
+    for i in range(8):
+        cy, half = 20 + i * 11, 42 - i * 5
+        d.ellipse((80 - half, cy - 4, 80 + half, cy + 7), fill=GLASS, outline=OUT)
+        d.arc((80 - half, cy - 4, 80 + half, cy + 7), 0, 180, fill=CREAM_, width=3)
+        for x in range(80 - half + 4, 80 + half - 3, 6):
+            d.line((x, cy - 1, x, cy + 3), fill=C("6a9cc0"))
+    d.line((30, 14, 80, 114), fill=CREAM_, width=5)
+    d.line((130, 14, 80, 114), fill=CREAM_, width=5)
+    # corona
+    d.ellipse((34, 0, 126, 22), fill=GOLD, outline=OUT)
+    d.ellipse((40, 3, 120, 17), fill=GLASS, outline=CREAM_)
+    for x in range(46, 118, 7):
+        d.line((x, 6, x, 14), fill=CREAM_)
+    # union inferior: mensulas y punta dorada
+    for x in (58, 92):
+        d.rectangle((x, 108, x + 10, 124), fill=DARK_, outline=OUT)
+    d.polygon([(68, 108), (92, 108), (80, 132)], fill=C("e0b040"), outline=OUT)
+    # base: plaza, piscina y entradas
+    d.rectangle((0, 306, 159, 319), fill=C("d8ccb0"), outline=OUT)
+    d.rectangle((66, 282, 94, 305), fill=C("d8ccb0"), outline=OUT)
+    d.rectangle((70, 285, 90, 300), fill=C("3ac0c8"), outline=CREAM_)
+    for x in (18, 120):
+        d.rectangle((x, 292, x + 22, 306), fill=C("8fc0d8"), outline=OUT)
+        d.line((x + 11, 293, x + 11, 305), fill=C("40505a"))
 
 
 @asset("lighthouse", 2, 5)
@@ -980,6 +1006,220 @@ def banner(name, text, w):
 
 banner("banner_ida", "RUMBO A BENIDORM...", 18)
 banner("banner_vuelta", "VOLVIENDO AL VALLE...", 18)
+
+
+# =====================================================================
+# AV. MARTINEZ ALEJOS
+# =====================================================================
+def stones(base, mortar, seed):
+    im = Image.new("RGBA", (T, T), mortar)
+    d = ImageDraw.Draw(im)
+    r = random.Random(seed)
+    for y0 in range(0, 16, 4):
+        off = (y0 // 4) % 2 * 3
+        for x0 in range(-6 + off, 16, 6):
+            d.rounded_rectangle((x0, y0, x0 + 4, y0 + 2), 1, fill=sh(base, r.uniform(.9, 1.12)))
+    return im
+
+
+add("av_cobble0", stones(C("8e7286"), C("5c465c"), 1), STONE_P)
+add("av_cobble1", stones(C("866c84"), C("5c465c"), 2), STONE_P)
+
+
+def terracotta(seed):
+    im = Image.new("RGBA", (T, T), C("9a5a44"))
+    d = ImageDraw.Draw(im)
+    r = random.Random(seed)
+    for y0 in range(0, 16, 8):
+        off = (y0 // 8) * 4
+        for x0 in range(-8 + off, 16, 8):
+            d.rectangle((x0, y0, x0 + 6, y0 + 6), fill=sh(C("c98466"), r.uniform(.93, 1.08)))
+    return im
+
+
+add("av_terra0", terracotta(3), STONE_P)
+add("av_terra1", terracotta(4), STONE_P)
+im, d = solid(C("9a5a44"))
+for y in (0, 8):
+    d.rectangle((3, y, 12, y + 6), fill=C("e0b088"))
+add("av_curb", im, STONE_P)
+
+
+@asset("drain")
+def _(im, d):
+    d.rectangle((1, 5, 14, 11), fill=C("3a3440"), outline=C("1e1a22"))
+    for x in range(3, 13, 3):
+        d.line((x, 6, x, 10), fill=C("77707e"))
+
+
+@asset("lantern", 1, 3)
+def _(im, d):
+    d.ellipse((3, 43, 12, 47), fill=(0, 0, 0, 60))
+    d.rectangle((7, 14, 8, 45), fill=C("2c2c38"))
+    d.rectangle((5, 40, 10, 46), fill=C("2c2c38"), outline=C("14141c"))
+    d.polygon([(3, 4), (12, 4), (10, 15), (5, 15)], fill=C("ffd870"), outline=C("14141c"))
+    d.line((8, 4, 8, 15), fill=C("14141c"))
+    d.polygon([(2, 4), (7, 0), (13, 4)], fill=C("2c2c38"), outline=C("14141c"))
+
+
+@asset("trash", 1, 2)
+def _(im, d):
+    d.ellipse((1, 27, 14, 31), fill=(0, 0, 0, 60))
+    d.rectangle((2, 8, 13, 29), fill=C("34303c"), outline=C("14141c"))
+    d.rectangle((1, 6, 14, 10), fill=C("48445a"), outline=C("14141c"))
+    d.rectangle((4, 13, 11, 17), fill=C("14141c"))
+
+
+@asset("tree", 3, 3)
+def _(im, d):
+    d.ellipse((8, 40, 40, 47), fill=(0, 0, 0, 55))
+    d.rectangle((21, 28, 27, 45), fill=C("7a4f2a"), outline=OUT)
+    for box, c in (((2, 8, 30, 34), "3f8a3a"), ((18, 8, 46, 34), "3f8a3a"), ((8, 0, 40, 26), "4aa23a")):
+        d.ellipse(box, fill=C(c), outline=C("23501f"))
+    d.ellipse((14, 5, 26, 15), fill=C("6cc050"))
+
+
+def tooth_shape(d, x, y, s):
+    """Diente verde: corona redondeada y dos raices."""
+    pts = [(x + 2 * s, y + 1 * s), (x + 5 * s, y + 2 * s), (x + 8 * s, y + 1 * s), (x + 10 * s, y + 3 * s),
+           (x + 9 * s, y + 7 * s), (x + 8 * s, y + 11 * s), (x + 6 * s, y + 11 * s), (x + 5 * s, y + 7 * s),
+           (x + 4 * s, y + 11 * s), (x + 2 * s, y + 11 * s), (x + 1 * s, y + 7 * s), (x, y + 3 * s)]
+    d.polygon(pts, fill=C("5fe03a"), outline=C("14501a"))
+    d.line((x + 2 * s, y + 3 * s, x + 2 * s, y + 6 * s), fill=C("d8ffb8"), width=max(1, s // 2))
+
+
+@asset("green_tooth", 3, 3)
+def _(im, d):
+    d.rectangle((22, 36, 25, 47), fill=C("2c2c38"))
+    d.ellipse((18, 44, 29, 47), fill=(0, 0, 0, 60))
+    d.ellipse((2, 0, 45, 42), fill=(120, 255, 90, 70))                      # brillo
+    d.rounded_rectangle((6, 3, 41, 39), 6, fill=C("f4fff0"), outline=C("14501a"), width=2)
+    tooth_shape(d, 9, 5, 3)
+
+
+def facade(wall, sign_bg, sign_fg, sign, kind, brick=False, sub=None, tooth=False):
+    """Edificio de 12x10 tiles visto de frente: cornisa, 3 plantas con balcones y local."""
+    W_, H_ = 192, 160
+    im = Image.new("RGBA", (W_, H_), wall)
+    d = ImageDraw.Draw(im)
+    d.font = ImageFont.truetype("C:/Windows/Fonts/tahomabd.ttf", 11)   # tiene Ñ y tildes
+    d.fontmode = "1"                                                  # sin suavizado (pixel)
+    if brick:
+        for y in range(16, 96, 4):
+            d.line((0, y, W_, y), fill=sh(wall, .86))
+            for x in range((y // 4) % 2 * 4, W_, 9):
+                d.line((x, y, x, y + 3), fill=sh(wall, .86))
+    # tejado
+    d.rectangle((0, 0, W_ - 1, 13), fill=TERRA, outline=OUT)
+    for y in range(2, 12, 4):
+        for x in range((y // 4) % 2 * 3, W_, 6):
+            d.arc((x, y, x + 6, y + 6), 0, 180, fill=sh(TERRA, .72))
+    d.rectangle((0, 14, W_ - 1, 17), fill=sh(wall, 1.18), outline=OUT)
+    # plantas
+    for f in range(3):
+        y = 20 + f * 26
+        for i in range(4):
+            x = 9 + i * 46
+            d.rectangle((x, y, x + 29, y + 20), fill=C("7a4a24"), outline=OUT)
+            d.rectangle((x + 3, y + 3, x + 13, y + 20), fill=C("6a98c8"))
+            d.rectangle((x + 16, y + 3, x + 26, y + 20), fill=C("5a86b4"))
+            d.line((x + 4, y + 5, x + 9, y + 5), fill=C("cfe8ff"))
+            d.rectangle((x - 3, y + 14, x + 32, y + 16), fill=WHITE, outline=C("a89c90"))
+            for bx in range(x - 2, x + 32, 4):
+                d.line((bx, y + 16, bx, y + 22), fill=WHITE)
+            d.rectangle((x - 3, y + 22, x + 32, y + 24), fill=sh(wall, .7))
+    # rotulo
+    d.rectangle((2, 98, W_ - 3, 118), fill=sign_bg, outline=OUT, width=2)
+    tw = d.textlength(sign)
+    d.text(((W_ - tw) / 2 + (9 if tooth else 0), 102), sign, fill=sign_fg)
+    if tooth:
+        d.rounded_rectangle((int((W_ - tw) / 2) - 18, 99, int((W_ - tw) / 2) - 1, 117), 3, fill=WHITE)
+        tooth_shape(d, int((W_ - tw) / 2) - 15, 102, 1)
+    if sub:
+        d.rectangle((20, 119, W_ - 21, 129), fill=C("e2483c"), outline=OUT)
+        d.text(((W_ - d.textlength(sub)) / 2, 118), sub, fill=WHITE)
+    top = 131 if sub else 121
+    d.rectangle((0, top - 2, W_ - 1, 159), fill=sh(wall, .72))
+    if kind == "shutter":
+        d.rectangle((14, top, W_ - 15, 159), fill=C("6a6470"), outline=OUT)
+        for y in range(top + 3, 159, 4):
+            d.line((15, y, W_ - 16, y), fill=C("46424e"))
+    else:
+        # escaparate + puerta
+        d.rectangle((10, top, 116, 156), fill=C("fff0c0"), outline=OUT, width=2)
+        cols = (RED, YELLOW, BLUE, GREEN, C("f080b0"), C("c8884a"))
+        r = random.Random(sum(map(ord, sign)))
+        for y in range(top + 6, 152, 9):
+            d.line((13, y + 6, 113, y + 6), fill=C("8a5a2a"))
+            for x in range(15, 110, 8):
+                c = r.choice(cols)
+                if kind == "market":
+                    d.rectangle((x, y, x + 4, y + 5), fill=c, outline=sh(c, .6))
+                elif kind == "tooth":
+                    continue
+                else:
+                    d.ellipse((x, y + 1, x + 6, y + 5), fill=r.choice((C("c8884a"), C("e0b070"), C("8a5a2a"))))
+        if kind == "tooth":
+            d.rectangle((14, top + 4, 112, 152), fill=C("a8e0f0"))
+            tooth_shape(d, 52, top + 7, 2)
+            d.text((20, top + 8), "DENTAL", fill=C("14501a"))
+        d.rectangle((130, top, 176, 159), fill=C("3c3c4c"), outline=OUT, width=2)
+        d.line((153, top, 153, 159), fill=C("8fb8d8"))
+        d.ellipse((149, top + 18, 152, top + 21), fill=YELLOW)
+    return im
+
+
+add("av_elpino", facade(C("d8a860"), C("2f9a3a"), WHITE, "EL PIÑO", "tooth", tooth=True))
+add("av_market", facade(C("8a5638"), C("c8302c"), WHITE, "MINIMARKET", "market", sub="SUPER MARKET"))
+add("av_shoes", facade(C("e8c890"), C("3c5aa0"), WHITE, "CALZADOS BENIDORM", "shoes"))
+add("av_movil", facade(C("c8744a"), C("f2c230"), C("2c2c2c"), "DON MÓVIL", "shutter", brick=True))
+add("av_optica", facade(C("d8965c"), C("241e22"), C("f4e4b0"), "Óptica Vive", "shutter", brick=True))
+add("av_souvenir", facade(C("f0d8a8"), C("e2483c"), WHITE, "SOUVENIRS · BAZAR", "market"))
+
+
+@asset("av_endhouse", 12, 7)
+def _(im, d):
+    W_ = C("f4ead0")
+    d.rectangle((6, 34, 185, 111), fill=W_, outline=OUT)
+    d.polygon([(0, 36), (26, 4), (166, 4), (191, 36)], fill=TERRA, outline=OUT)
+    for y in range(8, 34, 5):
+        for x in range(30 - y // 2, 160 + y // 2, 7):
+            d.arc((x, y, x + 7, y + 6), 0, 180, fill=sh(TERRA, .72))
+    for x in (30, 66, 114, 150):
+        d.rectangle((x, 44, x + 14, 66), fill=C("5a4030"), outline=OUT)
+        d.line((x + 7, 45, x + 7, 65), fill=C("cfe8ff"))
+        d.rectangle((x - 2, 66, x + 16, 68), fill=C("b8a890"))
+    d.rectangle((42, 76, 150, 111), fill=C("2c2830"), outline=OUT, width=2)
+    for x in range(60, 150, 18):
+        d.line((x, 78, x, 110), fill=C("55505c"))
+    d.rectangle((40, 72, 152, 77), fill=C("d8ceb4"), outline=OUT)
+
+
+@asset("rack", 2, 2)
+def _(im, d):
+    d.ellipse((1, 27, 30, 31), fill=(0, 0, 0, 55))
+    d.rectangle((2, 5, 3, 29), fill=C("8a8a90"))
+    d.rectangle((28, 5, 29, 29), fill=C("8a8a90"))
+    d.line((2, 6, 29, 6), fill=C("8a8a90"))
+    for i, c in enumerate((RED, C("f0a030"), YELLOW, GREEN, BLUE, C("9060c0"), C("f080b0"), WHITE)):
+        x = 4 + i * 3
+        d.polygon([(x, 8), (x + 2, 8), (x + 3, 24), (x - 1, 24)], fill=c)
+
+
+@asset("duck")
+def _(im, d):
+    d.ellipse((2, 12, 14, 15), fill=(0, 0, 0, 60))
+    d.ellipse((3, 7, 13, 14), fill=C("4fb81c"), outline=C("1e4a0e"))
+    d.ellipse((6, 2, 12, 9), fill=C("5fd028"), outline=C("1e4a0e"))
+    d.point((10, 4), fill=C("141414"))
+    d.polygon([(12, 5), (15, 6), (12, 7)], fill=C("f29a20"))
+    d.line((4, 10, 8, 11), fill=C("2f7a14"))
+
+
+@asset("leaves")
+def _(im, d):
+    for x, y in ((0, 11), (3, 13), (6, 12), (1, 14), (9, 14)):
+        d.ellipse((x, y - 2, x + 4, y + 2), fill=C("3f8a3a"), outline=C("23501f"))
 
 
 # =====================================================================
